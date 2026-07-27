@@ -1,7 +1,9 @@
 # MutualGPU provider reconnect probe
 
 Static, no-cost Vercel harness for manually exercising the provider reconnect
-remediations against a staging MutualGPU API.
+remediations against a staging MutualGPU API. This repository is the canonical
+source for the harness deployed at
+<https://provider-reconnect-harness.vercel.app/>.
 
 It deliberately does not persist the provider key, task handle, input URL, or
 upload token. You can either use a dedicated staging provider key and an
@@ -11,13 +13,12 @@ the operator presses the button.
 
 ## Deploy to Vercel
 
-1. Keep the manual preview SDK at
-   `artifacts/mutualgpu-browser-sdk-cancellation-preview-2026-07-25/`.
-2. In this directory, run `npm run build`; this stages the local SDK into
-   `public/sdk/` for the deployment.
-3. Create a Vercel project with this directory as its root, using the supplied
-   `vercel.json`. Deploy from your local checkout so the manually distributed
-   SDK artifact is available to the build.
+1. Run `npm run build` to validate the committed browser application and SDK
+   bundle.
+2. Create or link a Vercel project with this repository as its root, using the
+   supplied `vercel.json`.
+3. Deploy the repository. No external build artifacts or package installation
+   are required.
 
 The app needs only static hosting and works on Vercel's Hobby plan. Its API URL
 must be HTTPS. Configure the deployed Vercel origin as an approved browser

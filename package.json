@@ -1,9 +1,9 @@
 {
-  "name": "mutualgpu-provider-reconnect-harness",
+  "name": "mutualgpu-providers-test-harness",
   "private": true,
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "build": "node scripts/stage-sdk.mjs"
+    "build": "node --check public/app.js && node --check public/sdk/mutualgpu-provider-sdk.js"
   }
 }

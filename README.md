@@ -1,9 +1,36 @@
-# MutualGPU provider reconnect probe
+# MutualGPU Partner Test Harness and SDK Validator
 
-Static, no-cost Vercel harness for manually exercising the provider reconnect
-remediations against a staging MutualGPU API. This repository is the canonical
-source for the harness deployed at
-<https://provider-reconnect-harness.vercel.app/>.
+Hosted partner integration test harness and browser SDK validator for
+MutualGPU. It gives approved partners a safe way to validate their provider
+integration against a staging environment across enrollment, SDK behavior, task
+execution, result publication, terminal outcomes, cancellation, and connection
+recovery.
+
+[Open the hosted test harness](https://provider-reconnect-harness.vercel.app/)
+
+This repository is the canonical source for the hosted harness.
+
+## What it validates
+
+- deterministic browser SDK contracts without requiring a live provider
+  session;
+- browser provider enrollment, authentication, capability registration, and
+  WebSocket assignment;
+- the full requestor-to-provider task lifecycle, including input download,
+  progress, result upload, completion, and artifact retrieval;
+- terminal provider failure and requestor-driven cancellation behavior;
+- duplicate, stale, malformed, and wrong-handle protocol handling; and
+- accepted-task recovery, buffered progress, rebind behavior, recovery
+  deadlines, and ambiguous completion outcomes.
+
+## Use the hosted harness
+
+1. Confirm that the staging MutualGPU API uses HTTPS and that the hosted
+   harness origin is configured as an approved browser-provider origin.
+2. Open the hosted harness and choose **Run full certification** for the
+   complete partner and SDK validation suite.
+3. Use **SDK contract checks** or the individual scenario controls when
+   diagnosing a specific integration behavior.
 
 It deliberately does not persist the provider key, task handle, input URL, or
 upload token. You can either use a dedicated staging provider key and an
@@ -11,7 +38,7 @@ enrolled browser execution unit, or provision an isolated browser test provider
 from the harness. The latter creates test records in the selected API only when
 the operator presses the button.
 
-## Deploy to Vercel
+## Self-hosting
 
 1. Run `npm run build` to validate the committed browser application and SDK
    bundle.
@@ -24,7 +51,7 @@ The app needs only static hosting and works on Vercel's Hobby plan. Its API URL
 must be HTTPS. Configure the deployed Vercel origin as an approved browser
 origin in MutualGPU before connecting.
 
-## Full browser pipeline
+## Partner certification flow
 
 **Run full certification** is the one-press runner. It executes the isolated
 SDK contract suite, then the successful, terminal-failure, and
@@ -69,7 +96,7 @@ exact acknowledgement boundary. The isolated SDK contract suite covers the
 stable `upload_outcome_unknown` disposition; use the Completion retry control
 only after configuring that staging fault.
 
-## Regression matrix
+## SDK validation and live regression matrix
 
 Run **SDK contract checks** with no live session to cover deterministic SDK
 regressions: latest-value progress coalescing, accepted-task connection recovery
@@ -78,9 +105,9 @@ matching-only cancellation, recovery-deadline expiry, ambiguous-upload handling,
 completion acknowledgement replay with the same receipt, and stale
 browser-socket callbacks.
 
-With an accepted staging task, run these live probes:
+With an accepted staging task, run these focused live checks:
 
-| Probe | Expected outcome |
+| Live check | Expected outcome |
 | --- | --- |
 | Progress burst | The connection remains open; only one immediate progress send and the newest buffered value is flushed. |
 | Buffer then reconnect | ACR succeeds with the same task and attempt; diagnostics show the buffered progress send after rebind. |
@@ -103,4 +130,5 @@ controls are disabled. Upload-outcome-unknown still requires an HTTP fault
 injector between the browser and API: do not retry upload bytes; record the
 operator-visible ambiguity and use server reconciliation.
 
-Do not use this harness for production provider work or result publication.
+This is a staging certification and integration-diagnostics tool. Do not use it
+for production provider work or result publication.
